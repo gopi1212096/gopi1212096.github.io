@@ -604,7 +604,7 @@
           <h2 style="font-size:clamp(24px,3vw,30px);">Test the live experience before you commit.</h2>
           <p style="margin-top:12px;font-size:14.5px;color:var(--text-2);line-height:1.6;">Click through the live demo in AED, USD, GBP, CAD, or AUD — calculate a quote, submit a test booking, preview the instant Email + WhatsApp replies, and inspect the lead CRM table.</p>
           <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn-primary" href="https://gopi1212096.github.io/instant-quote-demo/" target="_blank" rel="noopener">Open Live Demo →</a>
+            <a id="showcaseDemoLink" class="btn-primary" href="https://gopi1212096.github.io/instant-quote-demo/?currency=USD&amp;city=Austin" target="_blank" rel="noopener">Open Live Demo →</a>
           </div>
         </div>
         <div class="mock-window" aria-hidden="true">
@@ -613,11 +613,11 @@
             <span style="font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;">Estimated Range</span>
             <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--success-bg);color:var(--success);">Bi-weekly (-15%)</span>
           </div>
-          <div class="mock-price">AED 310 – 370</div>
+          <div id="mockPrice" class="mock-price">$165 – 195</div>
+          <div class="mock-row"><span>Region</span><strong id="mockRegion">United States (USD)</strong></div>
           <div class="mock-row"><span>Service</span><strong>Standard Clean</strong></div>
           <div class="mock-row"><span>Property</span><strong>2 Bed / 2 Bath</strong></div>
           <div class="mock-row"><span>Auto-Reply Speed</span><strong style="color:var(--success);">2 seconds</strong></div>
-          <div class="mock-row"><span>CRM Logging</span><strong>Automatic</strong></div>
         </div>
       </div>
     </section>
@@ -628,10 +628,12 @@
         <div class="eyebrow">Transparent Pricing</div>
         <h2>Simple, fixed-fee implementation</h2>
         <p>No surprise agency retainers or expensive SaaS subscriptions. You own your Google Sheet CRM and lead data directly.</p>
-        <div class="curr-switch" role="tablist" aria-label="Currency selector">
+        <div class="curr-switch" role="tablist" aria-label="Currency selector" style="flex-wrap:wrap;justify-content:center;border-radius:18px;">
           <button class="curr-btn active" data-curr="USD" type="button">USD ($)</button>
-          <button class="curr-btn" data-curr="AED" type="button">AED (Dubai)</button>
+          <button class="curr-btn" data-curr="AED" type="button">AED (UAE)</button>
           <button class="curr-btn" data-curr="GBP" type="button">GBP (£)</button>
+          <button class="curr-btn" data-curr="CAD" type="button">CAD (C$)</button>
+          <button class="curr-btn" data-curr="AUD" type="button">AUD (A$)</button>
         </div>
       </div>
 
@@ -741,9 +743,11 @@
 
   <script>
     const pricing = {
-      USD: { setup: '$500', retainer: '$150' },
-      AED: { setup: 'AED 1,850', retainer: 'AED 550' },
-      GBP: { setup: '£400', retainer: '£120' },
+      USD: { setup: '$500', retainer: '$150', mock: '$165 – 195', region: 'United States (USD)', demo: 'https://gopi1212096.github.io/instant-quote-demo/?currency=%24&city=Austin' },
+      AED: { setup: 'AED 1,850', retainer: 'AED 550', mock: 'AED 310 – 370', region: 'Dubai, UAE (AED)', demo: 'https://gopi1212096.github.io/instant-quote-demo/?currency=AED&city=Dubai' },
+      GBP: { setup: '£400', retainer: '£120', mock: '£130 – 155', region: 'United Kingdom (GBP)', demo: 'https://gopi1212096.github.io/instant-quote-demo/?currency=%C2%A3&city=Manchester' },
+      CAD: { setup: 'C$690', retainer: 'C$205', mock: 'C$225 – 265', region: 'Canada (CAD)', demo: 'https://gopi1212096.github.io/instant-quote-demo/?currency=C%24&city=Toronto' },
+      AUD: { setup: 'A$760', retainer: 'A$230', mock: 'A$245 – 290', region: 'Australia (AUD)', demo: 'https://gopi1212096.github.io/instant-quote-demo/?currency=A%24&city=Brisbane' },
     };
 
     document.querySelectorAll('.curr-btn').forEach(btn => {
@@ -752,6 +756,9 @@
         document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('active', b === btn));
         document.getElementById('setupPrice').textContent = pricing[c].setup;
         document.getElementById('retainerPrice').textContent = pricing[c].retainer;
+        document.getElementById('mockPrice').textContent = pricing[c].mock;
+        document.getElementById('mockRegion').textContent = pricing[c].region;
+        document.getElementById('showcaseDemoLink').href = pricing[c].demo;
       });
     });
 
