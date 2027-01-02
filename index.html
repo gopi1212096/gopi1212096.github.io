@@ -7,6 +7,7 @@
 <meta name="description" content="I build instant quote pages for cleaning companies. Customers see an estimated price in seconds and you get the lead in a Google Sheet." />
 <meta property="og:title" content="Instant quote pages for cleaning companies" />
 <meta property="og:description" content="Customers see an estimated price in seconds. You get the lead in a Google Sheet. Try the live demo." />
+<meta name="theme-color" content="#000000" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://gopi1212096.github.io/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -164,6 +165,83 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h3{font-size:24px;letter-spacing:-.03em;margin-bottom:12px}
 dialog p{font-size:15px;color:var(--ink2);margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise,.js .story span{opacity:1;transform:none;transition:none}.switch::after{transition:none}}
+
+/* ---------- launch look ---------- */
+:root{--ink:#f5f5f7;--ink2:#d2d2d7;--muted:#a1a1a6;--soft:#000;--line:rgba(255,255,255,.15);--blue2:#4aa8ff;color-scheme:dark}
+html,body{background:#000}
+.nav{background:rgba(0,0,0,.72);border-bottom-color:rgba(255,255,255,.1)}
+h1{font-size:clamp(54px,10.4vw,114px);line-height:.96;letter-spacing:-.06em}
+h2{font-size:clamp(38px,7vw,84px);line-height:1;letter-spacing:-.052em}
+.hero{position:relative;padding-top:clamp(64px,9vw,120px);overflow:hidden}
+.hero .lead{margin-top:26px}
+.stage{max-width:none;width:auto;margin:0;height:780px;padding-top:84px;border-radius:0;background:none;perspective:1500px;overflow:hidden}
+.stage::before{content:"";position:absolute;left:50%;top:-40px;width:min(1300px,190vw);height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(64,140,255,.5),rgba(30,80,190,.2) 45%,transparent 72%)}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(transparent,#000 88%);pointer-events:none}
+.phone{position:relative;border:3px solid transparent;padding:8px;background:linear-gradient(#050506,#050506) padding-box,linear-gradient(125deg,#e8e9ee 0%,#77787e 14%,#2c2c30 34%,#b9bac0 52%,#3a3a3e 68%,#8c8d93 86%,#f2f2f5 100%) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.8),0 60px 120px -20px rgba(20,90,255,.42),0 0 90px -10px rgba(120,175,255,.34);will-change:transform}
+.screen{background:linear-gradient(180deg,#10131b,#08090c 60%)}
+.cam{background:#000;box-shadow:inset 0 0 0 2px #1d1f26}
+.seg{background:#26282f}.seg button[aria-pressed=true]{background:#5b5e69;box-shadow:none}
+.group{background:#1a1c22}.row+.row{border-top-color:#2c2e36}
+.step{background:#2c2e36}.step span{background:#484a54}
+.switch{background:#3a3c46}
+.price b{font-size:36px}
+.try{margin-top:0}
+.js .hero h1,.js .hero .lead,.js .hero .cta{animation:up 1s var(--ease) both}
+.js .hero .lead{animation-delay:.12s}.js .hero .cta{animation-delay:.22s}
+.js .stage{animation:glow 1.5s .2s var(--ease) both}
+@keyframes up{from{opacity:0;transform:translateY(34px);filter:blur(10px)}}
+@keyframes glow{from{opacity:0;transform:translateY(90px)}}
+
+.story{margin-top:60px}
+
+/* scroll film */
+.film{position:relative}
+.js .film{height:520vh}
+.pin{max-width:1240px;margin:0 auto;padding:0 22px}
+.js .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;max-width:none;perspective:1600px}
+.js .pin::before{content:"";position:absolute;left:50%;top:22%;width:min(1200px,200vw);height:850px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(64,140,255,.34),rgba(30,80,190,.14) 48%,transparent 74%)}
+.cap2{text-align:center}
+.js .cap2{position:absolute;left:22px;right:22px;top:clamp(76px,11vh,118px);opacity:0;will-change:transform,opacity}
+.cap2 h2{font-size:clamp(34px,5.4vw,68px)}
+.cap2 p{font-size:clamp(17px,1.7vw,21px);color:var(--muted);margin-top:12px}
+.js .dev{position:absolute;left:50%;top:clamp(218px,31vh,300px);margin-left:-159px;transform-origin:50% 0;will-change:transform}
+.card{margin:18px auto;max-width:360px;text-align:left}
+.js .card{position:absolute;margin:0;opacity:0;will-change:transform,opacity;max-width:none}
+.js .c-mail{width:350px;left:calc(50% - 545px);top:42%}
+.js .c-chat{width:330px;right:calc(50% - 530px);top:46%}
+.js .c-sheet{width:min(860px,calc(100vw - 32px));left:50%;bottom:7%}
+.c-sheet{max-width:860px}
+.mail,.chat{border-radius:22px;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 90px -20px #000,0 0 60px -20px rgba(90,160,255,.5)}
+.mail{background:rgba(28,31,40,.985);color:var(--ink2);padding:22px 24px 24px}
+.chat{background:rgba(13,26,22,.985);padding:22px 18px}
+.bub{background:#0b5c49;color:#eafff6}.bub.in{background:#26302d;color:#f0f4f2}
+.sheet{background:rgba(22,24,30,.97);border-radius:20px;box-shadow:0 40px 90px -20px #000,0 0 60px -20px rgba(90,160,255,.5)}
+.sheet th{background:#22252d}.sheet th,.sheet td{border-bottom-color:#2c2e36}
+.tag{background:#123a66;color:#a9d4ff}.tag.g{background:#0f4427;color:#9bf0b9}
+.hit{box-shadow:0 0 0 4px rgba(74,168,255,.75)!important}
+@media(max-width:1120px){
+ .js .c-mail,.js .c-chat{left:50%;right:auto;width:min(350px,calc(100vw - 44px));margin-left:calc(min(350px,100vw - 44px)/-2);top:auto;bottom:9%}
+}
+@media(max-width:700px){.c-sheet .x{display:none}.sheet table{min-width:0}.sheet th,.sheet td{padding:12px 11px;font-size:13px}}
+
+/* rest of the page */
+.steps p{font-size:19px}
+.cur{background:#1d1d1f}.cur button[aria-pressed=true]{background:#5b5e69;box-shadow:none}
+.plan{background:#111216;border:1px solid rgba(255,255,255,.1)}
+.plan:first-child{background:radial-gradient(120% 90% at 50% 0,#17335f 0,#111216 62%);border-color:rgba(110,175,255,.35)}
+.plan li{border-top-color:rgba(255,255,255,.12)}
+.btn.ghost{background:#25272e;color:#fff}.btn.ghost:hover{background:#32353e}
+.end{position:relative;overflow:hidden}
+.end::before{content:"";position:absolute;left:50%;bottom:-420px;width:min(1400px,220vw);height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(64,140,255,.55),rgba(30,80,190,.2) 50%,transparent 74%)}
+.end .wrap{position:relative}
+footer{border-top:1px solid rgba(255,255,255,.1);position:relative}
+dialog{background:#1a1c22}
+@media(max-width:600px){.stage{margin:0;padding-top:64px;height:730px;border-radius:0}}
+@media(prefers-reduced-motion:reduce){
+ .js .hero h1,.js .hero .lead,.js .hero .cta,.js .stage{animation:none}
+ .js .film,.js .pin{height:auto}.js .pin{position:static;overflow:visible}.js .pin::before{display:none}
+ .js .cap2,.js .card,.js .dev{position:static;opacity:1;margin:22px auto;transform:none!important}.js .dev{width:318px}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -212,19 +290,18 @@ dialog p{font-size:15px;color:var(--ink2);margin-bottom:12px}
 
 <section class="story"><div class="wrap"><p id="story">It’s 11 at night. Someone needs a cleaner. They message three companies and wait. Your website has already given them a price.</p></div></section>
 
-<section id="what" class="pad soft"><div class="wrap">
-  <div class="head rise"><h2>They get a price.<br>You get the lead.</h2><p class="lead">It all happens on its own, even when your office is closed.</p></div>
-  <div class="tiles">
-    <article class="tile rise"><h3>The quote lands in their inbox.</h3><p class="t">An email goes out in under 60 seconds, with your name on it.</p>
-      <div class="art"><div class="mail"><div class="from"><span>Your Cleaning Company</span><span>11:04 pm</span></div><div class="sub">Your cleaning estimate</div>Hi Sarah, thanks for asking. Here is your estimate for a regular clean.<b class="num" data-sample></b>Reply YES to book your slot.</div></div></article>
-    <article class="tile rise"><h3>WhatsApp, ready to send.</h3><p class="t">The follow-up is already written. One tap sends it.</p>
-      <div class="art"><div class="chat"><div class="bub">Hi Sarah! Thanks for asking for a quote. Would Tuesday morning suit you?</div><div class="bub in">Yes please, 10 am is good</div></div></div></article>
-    <article class="tile wide rise"><h3>Every lead in one Google Sheet.</h3><p class="t">It sits in your own Google account, so your customer list stays yours.</p>
-      <div class="art"><div class="sheet" tabindex="0" role="region" aria-label="Sample lead sheet"><table class="num"><thead><tr><th>Customer</th><th>Service</th><th>Home</th><th>Estimate</th><th>Status</th></tr></thead><tbody>
-        <tr><td>Sarah</td><td>Regular clean</td><td>2 bed, 2 bath</td><td data-sample></td><td><span class="tag g">Booked</span></td></tr>
-        <tr><td>Daniel</td><td>Deep clean</td><td>3 bed, 2 bath</td><td data-sample2></td><td><span class="tag">Price sent</span></td></tr>
-      </tbody></table></div><p class="cap">Sample names and prices.</p></div></article>
-  </div>
+<section id="what" class="film"><div class="pin">
+  <div class="cap2"><h2>They tap. They know.</h2><p>Service, home size, price. No waiting for a call.</p></div>
+  <div class="cap2"><h2>It’s in their inbox.</h2><p>An email with your name on it, in under 60 seconds.</p></div>
+  <div class="cap2"><h2>Your reply is written.</h2><p>One tap sends the WhatsApp follow-up.</p></div>
+  <div class="cap2"><h2>And the lead is yours.</h2><p>Saved in your own Google Sheet. Sample names and prices.</p></div>
+  <div class="dev"></div>
+  <div class="card c-mail"><div class="mail"><div class="from"><span>Your Cleaning Company</span><span>11:04 pm</span></div><div class="sub">Your cleaning estimate</div>Hi Sarah, thanks for asking. Here is your estimate for a deep clean.<b class="num" data-sample2></b>Reply YES to book your slot.</div></div>
+  <div class="card c-chat"><div class="chat"><div class="bub">Hi Sarah! Thanks for asking for a quote. Would Tuesday morning suit you?</div><div class="bub in">Yes please, 10 am is good</div></div></div>
+  <div class="card c-sheet"><div class="sheet"><table class="num"><thead><tr><th>Customer</th><th>Service</th><th class="x">Home</th><th>Estimate</th><th class="x">Status</th></tr></thead><tbody>
+    <tr><td>Sarah</td><td>Deep clean</td><td class="x">3 bed, 2 bath</td><td data-sample2></td><td class="x"><span class="tag g">Booked</span></td></tr>
+    <tr><td>Daniel</td><td>Regular clean</td><td class="x">2 bed, 2 bath</td><td data-sample></td><td class="x"><span class="tag">Price sent</span></td></tr>
+  </tbody></table></div></div>
 </div></section>
 
 <section id="how" class="pad"><div class="wrap">
@@ -295,7 +372,7 @@ function market(c){
   document.querySelectorAll('[data-curr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.curr===c));
   document.querySelectorAll('[data-demo]').forEach(a=>a.href='https://gopi1212096.github.io/instant-quote-demo/?currency='+m.q+'&city='+m.city);
   document.querySelectorAll('[data-sample]').forEach(e=>e.textContent=range(1,2,2,.85));
-  document.querySelectorAll('[data-sample2]').forEach(e=>e.textContent=range(1.6,3,2,1));
+  document.querySelectorAll('[data-sample2]').forEach(e=>e.textContent=range(1.6,3,2,.85));
   draw();
 }
 document.querySelectorAll('[data-mult]').forEach(b=>b.onclick=()=>{mult=+b.dataset.mult;document.querySelectorAll('[data-mult]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
@@ -315,6 +392,41 @@ const light=()=>{const r=st.getBoundingClientRect(),h=innerHeight,p=(h*.85-r.top
 addEventListener('scroll',light,{passive:true});addEventListener('resize',light);light();
 const rise=document.querySelectorAll('.rise');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});rise.forEach(e=>io.observe(e))}else rise.forEach(e=>e.classList.add('in'));
+// ---------- motion ----------
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=x=>Math.max(0,Math.min(1,x)),sg=(p,a,b)=>cl((p-a)/(b-a)),ez=x=>1-Math.pow(1-x,3),io2=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const hero=document.querySelector('.stage .phone'),stage=document.querySelector('.stage');
+const dev=document.querySelector('.dev'),twin=hero.cloneNode(true);
+twin.querySelectorAll('[id]').forEach(e=>{e.dataset.k=e.id;e.removeAttribute('id')});twin.querySelectorAll('[data-mult]').forEach(e=>{e.dataset.v=e.dataset.mult;e.removeAttribute('data-mult')});
+twin.querySelectorAll('[aria-live]').forEach(e=>e.removeAttribute('aria-live'));twin.inert=true;dev.setAttribute('aria-hidden','true');dev.append(twin);
+const k=n=>twin.querySelector('[data-k='+n+']'),caps=[...document.querySelectorAll('.cap2')],cards=['mail','chat','sheet'].map(n=>document.querySelector('.c-'+n));
+const nums=(mu,b)=>{const c=(m.base+b*m.bed+2*m.bath)*mu*.85;return[c,c*1.18]};
+function play(p){ // p runs 0 to 1 through the scene
+  const wide=innerWidth>1120,a=sg(p,.07,.11),b=sg(p,.145,.185);
+  const A=nums(1,2),B=nums(1.6,2),C=nums(1.6,3),v=i=>A[i]+(B[i]-A[i])*ez(a)+(C[i]-B[i])*ez(b),f=x=>(Math.round(x/m.step)*m.step).toLocaleString('en-US');
+  k('price').textContent=m.s+f(v(0))+' – '+f(v(1));
+  twin.querySelectorAll('[data-v]').forEach((e,i)=>{e.setAttribute('aria-pressed',i===(p>.075?1:0));e.classList.toggle('hit',i===1&&p>.06&&p<.1)});
+  k('bedLbl').textContent=(p>.15?3:2)+' bedrooms';k('plus').classList.toggle('hit',p>.135&&p<.175);
+  twin.querySelector('.s-btn').classList.toggle('hit',p>.215&&p<.26);
+  const marks=[[-1,.27],[.29,.51],[.53,.75],[.77,2]];
+  caps.forEach((e,i)=>{const s=marks[i],n=i?sg(p,s[0],s[0]+.05):1,o=sg(p,s[1]-.03,s[1]);e.style.opacity=n*(1-o);e.style.transform='translateY('+((1-ez(n))*40-o*30)+'px)'});
+  const s=Math.min(1,(innerHeight-dev.offsetTop+120)/680),into=io2(sg(p,.27,.36)),turn=io2(sg(p,.5,.6)),back=io2(sg(p,.74,.84));
+  const x=wide?into*90-turn*90:0,ry=(-13*into+26*turn-13*back)*(wide?1:.5);
+  dev.style.transform='translate3d('+x+'px,'+back*-20+'px,'+(-170*back-(wide?0:90*into))+'px) rotateY('+ry+'deg) rotateX('+(10*(1-ez(sg(p,0,.06)))+8*back)+'deg) scale('+s+')';
+  cards.forEach((e,i)=>{const t=[.29,.53,.77][i],n=ez(sg(p,t,t+.09)),o=i<2?(wide?sg(p,.74,.78):sg(p,t+.2,t+.23)):0,side=i?-1:1;
+    e.style.opacity=Math.min(1,n*1.6)*(1-o);
+    e.style.transform=i<2?(wide?'translate3d('+(1-n)*260*side+'px,'+(1-n)*60+'px,'+(-300*(1-n))+'px) rotateY('+(8*side+(1-n)*-40*side)+'deg)':'translateY('+(1-n)*120+'px) scale('+(.9+.1*n)+')'):'translate(-50%,'+(1-n)*180+'px) rotateX('+(1-n)*-35+'deg)'});
+}
+const film=document.querySelector('.film');let mx=0,my=0,tick=0;
+function frame(){tick=0;
+  const r=stage.getBoundingClientRect(),q=ez(cl((innerHeight-r.top)/(innerHeight*.95)));
+  hero.style.transform='rotateX('+(34*(1-q)+my*-4)+'deg) rotateY('+mx*9+'deg) scale('+(.9+.1*q)+')';
+  const t=film.getBoundingClientRect();if(t.top<innerHeight&&t.bottom>0)play(cl(-t.top/(t.height-innerHeight)));
+}
+const ask=()=>{if(!tick)tick=requestAnimationFrame(frame)};
+if(!calm){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  if(matchMedia('(pointer:fine)').matches)stage.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;ask()});
+  frame();play(0)}
 </script>
 </body>
 </html>
