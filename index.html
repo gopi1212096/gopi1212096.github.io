@@ -133,7 +133,7 @@ section.pad{padding:clamp(84px,12vw,140px) 0}
 .cur{display:inline-flex;background:#e3e3e8;border-radius:99px;padding:3px;margin-top:28px;max-width:100%}
 .cur button{border:0;background:none;min-height:38px;padding:0 17px;border-radius:99px;font-size:14px;font-weight:500;cursor:pointer}
 .cur button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-@media(max-width:420px){.cur button{padding:0 13px}}
+@media(max-width:420px){.cur button{padding:0 9px;font-size:13px}}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
 @media(max-width:760px){.plans{grid-template-columns:1fr}}
 .plan{background:#fff;border-radius:28px;padding:36px 34px;display:flex;flex-direction:column}
@@ -315,7 +315,7 @@ dialog{background:#1a1c22}
 
 <section id="pricing" class="pad soft"><div class="wrap">
   <div class="head center rise"><h2>Pay once. Keep it.</h2><p class="lead">The monthly plan is optional. Your page stays live without it.</p>
-    <div class="cur" role="group" aria-label="Currency"><button type="button" data-curr="USD">USD</button><button type="button" data-curr="AED">AED</button><button type="button" data-curr="GBP">GBP</button><button type="button" data-curr="CAD">CAD</button><button type="button" data-curr="AUD">AUD</button></div></div>
+    <div class="cur" role="group" aria-label="Currency"><button type="button" data-curr="USD">USD</button><button type="button" data-curr="AED">AED</button><button type="button" data-curr="GBP">GBP</button><button type="button" data-curr="CAD">CAD</button><button type="button" data-curr="AUD">AUD</button><button type="button" data-curr="INR">INR</button></div></div>
   <div class="plans">
     <article class="plan rise"><h3>Setup</h3><div class="fig num" id="setup"></div><p class="meta">Half to start, half when you see it working</p>
       <ul><li>Quote page with your name, prices and extras</li><li>Automatic email to the customer and an alert to you</li><li>WhatsApp follow-up and Google Sheet</li><li>A link to share, or added to your website</li><li>Full test and 7 days of launch support</li></ul>
@@ -358,6 +358,7 @@ const M={ // your prices, and the sample prices used in the phone
   AED:{setup:'AED 1,850',care:'AED 550',s:'AED ',base:140,bed:65,bath:50,step:10,q:'AED',city:'Dubai'},
   GBP:{setup:'£400',care:'£120',s:'£',base:58,bed:26,bath:22,step:5,q:'GBP',city:'Manchester'},
   CAD:{setup:'C$690',care:'C$205',s:'C$',base:100,bed:44,bath:38,step:5,q:'CAD',city:'Toronto'},
+  INR:{setup:'₹7,999',care:'₹999',s:'₹',base:900,bed:500,bath:250,step:50,q:'INR',city:'Hyderabad'},
   AUD:{setup:'A$760',care:'A$230',s:'A$',base:110,bed:48,bath:42,step:5,q:'AUD',city:'Brisbane'}};
 const $=id=>document.getElementById(id);
 let m=M.USD,mult=1,beds=2,baths=2,often=true;
@@ -382,7 +383,7 @@ document.querySelectorAll('[data-curr]').forEach(b=>b.onclick=()=>market(b.datas
 // Visitor's own currency: ?market=AED wins, then their time zone
 const want=(new URLSearchParams(location.search).get('market')||'').toUpperCase();
 let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
-market(M[want]?want:tz==='Asia/Dubai'?'AED':tz==='Europe/London'?'GBP':tz.startsWith('Australia/')?'AUD':/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns)$/.test(tz)?'CAD':'USD');
+market(M[want]?want:tz==='Asia/Kolkata'||tz==='Asia/Calcutta'?'INR':tz==='Asia/Dubai'?'AED':tz==='Europe/London'?'GBP':tz.startsWith('Australia/')?'AUD':/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns)$/.test(tz)?'CAD':'USD');
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>$(b.dataset.open).showModal());
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
 // Words light up as you scroll
